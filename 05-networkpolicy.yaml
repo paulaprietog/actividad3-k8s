@@ -1,0 +1,17 @@
+# Solo el backend puede hablar con MongoDB (requiere CNI con soporte, p. ej. Calico)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mongo-solo-backend
+  namespace: fintech
+spec:
+  podSelector:
+    matchLabels: {app: mongo}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app: backend}
+      ports:
+        - protocol: TCP
+          port: 27017
