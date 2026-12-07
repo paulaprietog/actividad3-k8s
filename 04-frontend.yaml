@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: 0x8abba2/ecommerce-frontend:2.0
+          image: 0x8abba2/ecommerce-frontend:2.1
           ports:
             - containerPort: 80
           resources:
